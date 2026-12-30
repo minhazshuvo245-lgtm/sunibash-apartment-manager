@@ -76,13 +76,24 @@
       background-color: var(--background);
       color: var(--foreground);
       font-family: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", sans-serif;
-      font-size: 14px; line-height: 1.5;
+      font-size: 15px; line-height: 1.55;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
     .modal-backdrop { background-color: rgba(0, 0, 0, 0.52); backdrop-filter: blur(2px); }
-    .tab-btn { transition: background-color 0.15s ease, color 0.15s ease; }
+    .tab-btn {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      min-height: 44px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #mobile-nav {
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #mobile-nav::-webkit-scrollbar { display: none; }
+    #mobile-nav .tab-btn { scroll-snap-align: center; }
     .card-hover { transition: border-color 0.15s ease; }
     .card-hover:hover { border-color: var(--primary); }
     .fade-in { animation: fadeIn 0.16s ease-out; }
@@ -142,34 +153,34 @@
   <!-- Main Shell -->
   <div id="app" class="flex min-h-screen w-full">
     <!-- Desktop Sidebar -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] sticky top-0 h-screen overflow-y-auto">
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] sticky top-0 h-screen overflow-y-auto no-print">
       <div class="p-4 border-b border-[var(--border)]">
         <div class="flex items-center gap-3">
-          <div id="brand-logo-box" class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 overflow-hidden font-bold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg>
+          <div id="brand-logo-box" class="w-11 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 overflow-hidden font-bold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg>
           </div>
           <div class="min-w-0">
-            <div class="font-bold text-sm truncate" id="sidebar-app-name">সুনিবাস প্রো</div>
+            <div class="font-bold text-base truncate" id="sidebar-app-name">সুনিবাস প্রো</div>
             <div class="text-xs text-[var(--muted-foreground)] truncate" id="sidebar-building-name">সুনিবাস (SUNIBASH)</div>
           </div>
         </div>
         <!-- Building Switcher -->
-        <select id="sidebar-bld-select" onchange="switchBuilding(this.value)" class="mt-3 w-full h-8 px-2.5 rounded-lg border text-xs font-medium cursor-pointer"></select>
+        <select id="sidebar-bld-select" onchange="switchBuilding(this.value)" class="mt-3.5 w-full h-11 px-3 rounded-xl border text-sm font-medium cursor-pointer"></select>
       </div>
 
-      <nav id="desktop-nav" class="flex-1 p-2.5 space-y-0.5 overflow-y-auto"></nav>
+      <nav id="desktop-nav" class="flex-1 p-3 space-y-1 overflow-y-auto"></nav>
 
       <div class="p-3 border-t border-[var(--border)] space-y-2">
-        <button onclick="switchTab('cloud')" id="sidebar-sync-btn" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+        <button onclick="switchTab('cloud')" id="sidebar-sync-btn" class="w-full min-h-[44px] flex items-center justify-between px-3.5 py-2 rounded-xl text-sm font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
           <span id="sidebar-sync-text" class="truncate">💾 লোকাল সেভ</span>
-          <span id="sidebar-sync-dot" class="w-2 h-2 rounded-full bg-[var(--warning)] shrink-0"></span>
+          <span id="sidebar-sync-dot" class="w-2.5 h-2.5 rounded-full bg-[var(--warning)] shrink-0"></span>
         </button>
-        <div class="flex gap-1.5">
-          <button onclick="toggleLang()" class="flex-1 flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+        <div class="flex gap-2">
+          <button onclick="toggleLang()" class="flex-1 min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
             <span id="lang-label-desktop">ভাষা</span>
-            <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold" id="lang-pill-desktop">বাংলা</span>
+            <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold" id="lang-pill-desktop">বাংলা</span>
           </button>
-          <button onclick="toggleTheme()" id="theme-btn-desktop" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" title="Light / Dark">🌙</button>
+          <button onclick="toggleTheme()" id="theme-btn-desktop" class="min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-base bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" title="Light / Dark">🌙</button>
         </div>
       </div>
     </aside>
@@ -177,47 +188,70 @@
     <!-- Main Column -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Read-Only Banner -->
-      <div id="readonly-bar" class="hidden bg-[var(--warning)]/15 text-[var(--warning)] border-b border-[var(--warning)]/30 px-4 py-1.5 text-xs font-semibold flex items-center justify-between gap-2">
+      <div id="readonly-bar" class="hidden bg-[var(--warning)]/15 text-[var(--warning)] border-b border-[var(--warning)]/30 px-4 py-2 text-sm font-semibold flex items-center justify-between gap-2 no-print">
         <span id="readonly-text">👁 শুধু দেখার মোড চালু আছে — তথ্য পরিবর্তন করা যাবে না</span>
-        <button onclick="toggleReadOnly()" class="underline cursor-pointer shrink-0">বন্ধ করুন</button>
+        <button onclick="toggleReadOnly()" class="underline cursor-pointer shrink-0 min-h-[36px] px-2">বন্ধ করুন</button>
       </div>
 
       <!-- Sticky Header -->
-      <header class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] px-3 sm:px-6 py-2.5">
+      <header class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] px-3 sm:px-6 py-2.5 sm:py-3 no-print">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="lg:hidden w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 overflow-hidden">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>
-            </div>
+            <button onclick="openMobileDrawer()" class="lg:hidden w-11 h-11 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-center shrink-0 hover:border-[var(--primary)] cursor-pointer" aria-label="Menu">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
             <div class="min-w-0">
-              <h1 id="page-title" class="text-base sm:text-lg font-bold truncate">ড্যাশবোর্ড</h1>
-              <p id="page-subtitle" class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block"></p>
+              <h1 id="page-title" class="text-base sm:text-xl font-bold truncate leading-tight">ড্যাশবোর্ড</h1>
+              <p id="page-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] truncate hidden sm:block"></p>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <select id="mobile-bld-select" onchange="switchBuilding(this.value)" class="lg:hidden h-8 px-1.5 rounded-lg border text-xs max-w-[100px] cursor-pointer"></select>
-            <div class="flex items-center border border-[var(--border)] rounded-lg bg-[var(--background)] overflow-hidden">
-              <button onclick="shiftMonth(-1)" class="h-8 w-7 flex items-center justify-center hover:bg-[var(--secondary)] text-xs cursor-pointer" title="Previous month">‹</button>
-              <select id="global-month-select" onchange="changeMonth(this.value)" class="h-8 px-1.5 border-0 text-xs font-semibold cursor-pointer bg-transparent"></select>
-              <button onclick="shiftMonth(1)" class="h-8 w-7 flex items-center justify-center hover:bg-[var(--secondary)] text-xs cursor-pointer" title="Next month">›</button>
+            <div class="flex items-center border border-[var(--border)] rounded-xl bg-[var(--background)] overflow-hidden">
+              <button onclick="shiftMonth(-1)" class="h-10 sm:h-11 w-8 sm:w-9 flex items-center justify-center hover:bg-[var(--secondary)] text-base font-bold cursor-pointer" title="Previous month">‹</button>
+              <select id="global-month-select" onchange="changeMonth(this.value)" class="h-10 sm:h-11 px-1.5 sm:px-2.5 border-0 text-xs sm:text-sm font-semibold cursor-pointer bg-transparent"></select>
+              <button onclick="shiftMonth(1)" class="h-10 sm:h-11 w-8 sm:w-9 flex items-center justify-center hover:bg-[var(--secondary)] text-base font-bold cursor-pointer" title="Next month">›</button>
             </div>
-            <button onclick="cloudSyncNow()" id="header-sync-btn" class="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer" title="Sync Status">
+            <button onclick="cloudSyncNow()" id="header-sync-btn" class="hidden sm:inline-flex items-center justify-center gap-1.5 h-11 min-w-[44px] px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm font-medium hover:border-[var(--primary)] cursor-pointer" title="Sync Status">
               <span id="header-sync-text">💾</span>
             </button>
-            <button onclick="openGenerateBillsModal()" id="btn-header-generate" class="hidden md:inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">+ বিল তৈরি</button>
-            <button onclick="toggleTheme()" id="theme-btn-mobile" class="lg:hidden h-8 w-8 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs flex items-center justify-center cursor-pointer" title="Theme">🌙</button>
-            <button onclick="toggleLang()" class="lg:hidden h-8 px-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer" id="lang-pill-mobile">EN</button>
+            <button onclick="openGenerateBillsModal()" id="btn-header-generate" class="hidden md:inline-flex items-center gap-1.5 h-11 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 cursor-pointer">+ বিল তৈরি</button>
+            <button onclick="toggleTheme()" id="theme-btn-mobile" class="lg:hidden h-10 w-10 rounded-xl border border-[var(--border)] bg-[var(--background)] text-base flex items-center justify-center cursor-pointer" title="Theme">🌙</button>
+            <button onclick="toggleLang()" class="lg:hidden hidden sm:inline-flex items-center justify-center h-10 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-bold cursor-pointer" id="lang-pill-mobile">EN</button>
           </div>
         </div>
 
-        <!-- Mobile Scrollable Nav -->
-        <nav id="mobile-nav" class="lg:hidden flex items-center gap-1.5 overflow-x-auto pt-2 pb-0.5 -mx-1 px-1 whitespace-nowrap"></nav>
+        <!-- Mobile Scrollable Tab Strip (Standard 44px touch targets) -->
+        <nav id="mobile-nav" class="lg:hidden flex items-center gap-2 overflow-x-auto pt-2.5 pb-1 -mx-1 px-1 whitespace-nowrap"></nav>
       </header>
 
       <!-- Main Dynamic Area -->
-      <main id="main-content" class="flex-1 p-3 sm:p-6 max-w-7xl w-full mx-auto space-y-5"></main>
+      <main id="main-content" class="flex-1 p-3 sm:p-6 pb-24 lg:pb-8 max-w-7xl w-full mx-auto space-y-5"></main>
     </div>
+  </div>
+
+  <!-- Mobile Bottom Quick Navigation Bar (Standard 60px targets) -->
+  <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[var(--card)]/98 backdrop-blur border-t border-[var(--border)] grid grid-cols-5 px-1 py-1 no-print shadow-[0_-4px_16px_rgba(0,0,0,0.06)]"></nav>
+
+  <!-- Mobile Full Slide-Out Drawer Menu -->
+  <div id="mobile-drawer-backdrop" class="hidden fixed inset-0 z-50 modal-backdrop lg:hidden no-print" onclick="if(event.target.id==='mobile-drawer-backdrop') closeMobileDrawer()">
+    <aside id="mobile-drawer-panel" class="w-[85vw] max-w-xs h-full bg-[var(--card)] border-r border-[var(--border)] flex flex-col shadow-2xl fade-in">
+      <div class="p-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="font-bold text-base truncate" id="drawer-app-name">সুনিবাস প্রো</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate" id="drawer-building-name">সুনিবাস (SUNIBASH)</div>
+        </div>
+        <button onclick="closeMobileDrawer()" class="w-11 h-11 rounded-xl border border-[var(--border)] flex items-center justify-center text-lg cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <div class="p-3 border-b border-[var(--border)]">
+        <select id="mobile-bld-select" onchange="switchBuilding(this.value); closeMobileDrawer()" class="w-full h-11 px-3 rounded-xl border text-sm font-medium cursor-pointer"></select>
+      </div>
+      <nav id="drawer-nav" class="flex-1 p-3 space-y-1 overflow-y-auto"></nav>
+      <div class="p-3 border-t border-[var(--border)] flex gap-2">
+        <button onclick="switchTab('cloud'); closeMobileDrawer()" class="flex-1 min-h-[46px] px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm font-semibold cursor-pointer">☁️ সিঙ্ক</button>
+        <button onclick="toggleLang()" class="flex-1 min-h-[46px] px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm font-semibold cursor-pointer" id="drawer-lang-btn">EN / বাংলা</button>
+      </div>
+    </aside>
   </div>
 
   <!-- Modal -->
@@ -829,19 +863,35 @@
       showToast((bn()?'সক্রিয় ভবন: ':'Active building: ') + B().name);
     }
 
+    function openMobileDrawer() {
+      const el = document.getElementById('mobile-drawer-backdrop');
+      if (el) el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileDrawer() {
+      const el = document.getElementById('mobile-drawer-backdrop');
+      if (el) el.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
     function renderChrome() {
       const b = B();
-      document.getElementById('sidebar-app-name').textContent = bn() ? 'সুনিবাস প্রো' : 'Sunibash Pro';
-      document.getElementById('sidebar-building-name').textContent = bn() ? b.name : (b.nameEn || b.name);
+      const appTitle = bn() ? 'সুনিবাস প্রো' : 'Sunibash Pro';
+      const bldTitle = bn() ? b.name : (b.nameEn || b.name);
+      document.getElementById('sidebar-app-name').textContent = appTitle;
+      document.getElementById('sidebar-building-name').textContent = bldTitle;
+      const dApp = document.getElementById('drawer-app-name'); if (dApp) dApp.textContent = appTitle;
+      const dBld = document.getElementById('drawer-building-name'); if (dBld) dBld.textContent = bldTitle;
       document.getElementById('page-title').textContent = NAV_LABELS[store.lang][store.activeTab] || '';
-      document.getElementById('page-subtitle').textContent = `${bn()?b.name:(b.nameEn||b.name)} • ${NAV_SUBS[store.lang][store.activeTab] || ''}`;
+      document.getElementById('page-subtitle').textContent = `${bldTitle} • ${NAV_SUBS[store.lang][store.activeTab] || ''}`;
       document.getElementById('lang-pill-desktop').textContent = bn() ? 'বাংলা' : 'EN';
       document.getElementById('lang-pill-mobile').textContent = bn() ? 'EN' : 'বাংলা';
+      const dLang = document.getElementById('drawer-lang-btn'); if (dLang) dLang.textContent = bn() ? '🌐 English' : '🌐 বাংলা';
       document.getElementById('btn-header-generate').textContent = bn() ? '+ বিল তৈরি' : '+ Generate Bills';
 
       const logoBox = document.getElementById('brand-logo-box');
       if (b.logo) logoBox.innerHTML = `<img src="${esc(b.logo)}" class="w-full h-full object-cover" />`;
-      else logoBox.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>`;
+      else logoBox.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>`;
 
       const bOpts = store.buildings.map(x => `<option value="${esc(x.id)}" ${x.id===store.activeBuildingId?'selected':''}>${esc(x.name)}</option>`).join('');
       document.getElementById('sidebar-bld-select').innerHTML = bOpts;
@@ -855,28 +905,62 @@
       const unpaid = b.bills.filter(x => x.month === store.selectedMonth && x.status !== 'paid').length;
       const openC = b.complaints.filter(x => x.status !== 'resolved').length;
 
-      document.getElementById('desktop-nav').innerHTML = NAV_GROUPS.map(g => `
-        <div class="pt-2 pb-1 first:pt-0">
-          <div class="px-3 pb-1 text-xs font-semibold text-[var(--muted-foreground)]">${bn()?g.bn:g.en}</div>
+      const renderGroupedNav = (btnSizeCls, closeOnTap) => NAV_GROUPS.map(g => `
+        <div class="pt-3 pb-1 first:pt-1">
+          <div class="px-3.5 pb-1.5 text-xs font-bold text-[var(--muted-foreground)] tracking-wide">${bn()?g.bn:g.en}</div>
+          <div class="space-y-1">
           ${g.items.map(k => {
             const act = store.activeTab === k;
             let badge = '';
-            if (k === 'billing' && unpaid) badge = `<span class="ml-auto px-1.5 py-0.5 rounded-full text-xs font-bold bg-[var(--error)]/15 text-[var(--error)]">${unpaid}</span>`;
-            if (k === 'complaints' && openC) badge = `<span class="ml-auto px-1.5 py-0.5 rounded-full text-xs font-bold bg-[var(--warning)]/15 text-[var(--warning)]">${openC}</span>`;
-            return `<button onclick="switchTab('${k}')" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium cursor-pointer ${act?'bg-[var(--primary)] text-[var(--primary-foreground)]':'text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]'}">
-              <span>${NAV_ICON[k]}</span><span class="truncate">${NAV_LABELS[store.lang][k]}</span>${badge}
+            if (k === 'billing' && unpaid) badge = `<span class="ml-auto px-2 py-0.5 rounded-full text-xs font-bold ${act?'bg-white/25 text-white':'bg-[var(--error)]/15 text-[var(--error)]'}">${unpaid}</span>`;
+            if (k === 'complaints' && openC) badge = `<span class="ml-auto px-2 py-0.5 rounded-full text-xs font-bold ${act?'bg-white/25 text-white':'bg-[var(--warning)]/15 text-[var(--warning)]'}">${openC}</span>`;
+            return `<button onclick="switchTab('${k}')${closeOnTap?';closeMobileDrawer()':''}" class="tab-btn w-full ${btnSizeCls} flex items-center gap-3 px-4 py-2.5 rounded-xl text-[15px] font-semibold cursor-pointer ${act?'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm':'text-[var(--foreground)]/80 hover:bg-[var(--secondary)] hover:text-[var(--foreground)]'}">
+              <span class="text-lg w-6 text-center shrink-0">${NAV_ICON[k]}</span><span class="truncate">${NAV_LABELS[store.lang][k]}</span>${badge}
             </button>`;
           }).join('')}
+          </div>
         </div>
       `).join('');
 
+      document.getElementById('desktop-nav').innerHTML = renderGroupedNav('min-h-[46px]', false);
+      const dNav = document.getElementById('drawer-nav');
+      if (dNav) dNav.innerHTML = renderGroupedNav('min-h-[48px]', true);
+
       const allItems = NAV_GROUPS.flatMap(g => g.items);
-      document.getElementById('mobile-nav').innerHTML = allItems.map(k => {
+      const mNav = document.getElementById('mobile-nav');
+      mNav.innerHTML = allItems.map(k => {
         const act = store.activeTab === k;
-        return `<button onclick="switchTab('${k}')" class="tab-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold shrink-0 cursor-pointer ${act?'bg-[var(--primary)] text-[var(--primary-foreground)]':'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
-          <span>${NAV_ICON[k]}</span><span>${NAV_LABELS[store.lang][k]}</span>
+        let badge = '';
+        if (k === 'billing' && unpaid) badge = `<span class="ml-1 px-1.5 py-0.5 rounded-full text-xs font-bold ${act?'bg-white/25 text-white':'bg-[var(--error)]/15 text-[var(--error)]'}">${unpaid}</span>`;
+        if (k === 'complaints' && openC) badge = `<span class="ml-1 px-1.5 py-0.5 rounded-full text-xs font-bold ${act?'bg-white/25 text-white':'bg-[var(--warning)]/15 text-[var(--warning)]'}">${openC}</span>`;
+        return `<button data-mtab="${k}" onclick="switchTab('${k}')" class="tab-btn inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold shrink-0 cursor-pointer ${act?'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm':'bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]/85 hover:border-[var(--primary)]'}">
+          <span class="text-base">${NAV_ICON[k]}</span><span>${NAV_LABELS[store.lang][k]}</span>${badge}
         </button>`;
       }).join('');
+      const activePill = mNav.querySelector(`[data-mtab="${store.activeTab}"]`);
+      if (activePill && typeof activePill.scrollIntoView === 'function') {
+        try { activePill.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' }); } catch (e) {}
+      }
+
+      const bNav = document.getElementById('mobile-bottom-nav');
+      if (bNav) {
+        const quickTabs = [
+          { id:'dashboard', icon:'📊', label: bn()?'ড্যাশবোর্ড':'Home' },
+          { id:'flats',     icon:'🏢', label: bn()?'ফ্ল্যাট':'Flats' },
+          { id:'billing',   icon:'🧾', label: bn()?'বিলিং':'Bills', count: unpaid },
+          { id:'accounts',  icon:'💰', label: bn()?'খরচ':'Ledger' },
+          { id:'__menu__',  icon:'☰',  label: bn()?'মেনু':'Menu' }
+        ];
+        bNav.innerHTML = quickTabs.map(qt => {
+          const isMenu = qt.id === '__menu__';
+          const act = !isMenu && store.activeTab === qt.id;
+          return `<button onclick="${isMenu ? 'openMobileDrawer()' : `switchTab('${qt.id}')`}" class="relative min-h-[58px] flex flex-col items-center justify-center gap-0.5 rounded-xl cursor-pointer transition ${act ? 'text-[var(--primary)] bg-[var(--primary)]/10 font-bold' : 'text-[var(--muted-foreground)] font-medium hover:bg-[var(--secondary)]'}">
+            <span class="text-xl leading-none">${qt.icon}</span>
+            <span class="text-xs leading-tight">${qt.label}</span>
+            ${qt.count ? `<span class="absolute top-1.5 right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--error)] text-white text-[11px] font-bold flex items-center justify-center">${qt.count}</span>` : ''}
+          </button>`;
+        }).join('');
+      }
 
       setCloudStatus(cloudStatus);
     }
@@ -961,13 +1045,13 @@
       return `
         <div class="space-y-5 fade-in">
           <!-- Quick Actions -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openGenerateBillsModal()" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">+ ${isBn?'মাসিক বিল জেনারেট':'Generate Bills'}</button>
-            <button onclick="openQuickPaymentModal()" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] cursor-pointer">+ ${isBn?'বিল পেমেন্ট':'Collect Bill'}</button>
-            <button onclick="openRentModal()" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] cursor-pointer">+ ${isBn?'ভাড়া আদায়':'Collect Rent'}</button>
-            <button onclick="openExpenseModal()" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] cursor-pointer">+ ${isBn?'খরচ এন্ট্রি':'Add Expense'}</button>
-            <button onclick="openMeterCalcModal()" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] cursor-pointer">⚡ ${isBn?'মিটার ক্যালকুলেটর':'Meter Calc'}</button>
-            <button onclick="switchTab('cloud')" class="ml-auto px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">☁️ ${isBn?'অনলাইন সিঙ্ক সেটআপ':'Cloud Sync'}</button>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="openGenerateBillsModal()" class="min-h-[42px] px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold cursor-pointer">+ ${isBn?'মাসিক বিল জেনারেট':'Generate Bills'}</button>
+            <button onclick="openQuickPaymentModal()" class="min-h-[42px] px-4 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold hover:border-[var(--primary)] cursor-pointer">+ ${isBn?'বিল পেমেন্ট':'Collect Bill'}</button>
+            <button onclick="openRentModal()" class="min-h-[42px] px-4 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold hover:border-[var(--primary)] cursor-pointer">+ ${isBn?'ভাড়া আদায়':'Collect Rent'}</button>
+            <button onclick="openExpenseModal()" class="min-h-[42px] px-4 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold hover:border-[var(--primary)] cursor-pointer">+ ${isBn?'খরচ এন্ট্রি':'Add Expense'}</button>
+            <button onclick="openMeterCalcModal()" class="min-h-[42px] px-4 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold hover:border-[var(--primary)] cursor-pointer">⚡ ${isBn?'মিটার ক্যালকুলেটর':'Meter Calc'}</button>
+            <button onclick="switchTab('cloud')" class="min-h-[42px] px-4 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-semibold cursor-pointer sm:ml-auto">☁️ ${isBn?'অনলাইন সিঙ্ক সেটআপ':'Cloud Sync'}</button>
           </div>
 
           <!-- KPIs -->
@@ -2485,7 +2569,7 @@ function getSheet_(name) {
 
     // Boot
     document.getElementById('modal-root').addEventListener('click', e => { if (e.target.id === 'modal-root') closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMobileDrawer(); } });
     if (localStorage.getItem(PIN_KEY) && localStorage.getItem(LOCK_KEY) === '1') {
       document.getElementById('lock-screen').classList.remove('hidden');
       document.getElementById('lock-input').addEventListener('keydown', e => { if (e.key === 'Enter') unlockApp(); });
